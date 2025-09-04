@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="Fontawesome/css/all.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="flex relative  ">
+        <!-- overflow-hidden -->
+        <!-- vid/2491284-uhd_4096_2160_24fps.mp4 -->
+        <video id="vid" src="vid/clear-lap.mp4" class="w-full h-[100vh] object-cover " autoplay muted loop ></video>
+
+        <div id="no-network-overlay" class="hidden absolute z-60 inset-0 bg-white/10 backdrop-blur-sm flex justify-center items-center">
+            
+            <div id="no-network" class=" hidden text-black/70 text:xl font-bold lg:text-2xl ">
+                <p>Poor Internet Connection ⚠️</p>
+                <i class="fas fa-spinner animate-spin [animation-duration:0.5s] m-auto text-white/50"></i>
+            </div>
+        </div>
+
+              <div class="absolute top-0 right-0 bg-black/70  inset-0 outline">
+
+                 <nav class="flex justify-between items-center  px-4 border-b-2 border-white/40 backdrop-blur-md">
+                    <div class="ring-2 ring-white/40 p-2 ">
+                    <h1 class=" lg:text-2xl font-extrabold inset-0 text-white/80 ">WEATHERLY</h1>
+                        </div>
+
+
+
+                    <ul class="max-lg:hidden flex justify-center items-center px-4 gap-6 text-lg font-semibold text-white/80 ">
+                        <li class="border-b-2 py-6 cursor-pointer border-white/0 hover:border-white/60 transitioon-all duration-300">BMI</li>
+                        <li class="border-b-2 py-6 cursor-pointer border-white/0 hover:border-white/60 transitioon-all duration-300">7UpClone</li>
+                        <li class="border-b-2 py-6 cursor-pointer border-white/0 hover:border-white/60 transitioon-all duration-300">BehanceClone</li>
+                        <li class="border-b-2 py-6 cursor-pointer border-white/0 hover:border-white/60 transitioon-all duration-300">LogOut <i class="fa fa-right-from-bracket"></i></li>
+
+                        <img src="img/Ayanokouji Kiyotaka Wallpaper.jpeg" alt="" class="h-10 w-10 object-cover rounded-full">
+                    </ul>
+
+                    <div class=" lg:hidden py-6">
+                        <i class="fa fa-bars font-bold text-2xl text-white/30"></i>
+                    </div>
+                    
+                 </nav>
+
+                  <!-- <div class=" absolute z-20 mt-3 mx-3 inset-x-0 bg-white/10 backdrop-blur-sm border border-white/20 p justify-center items-center  py-3 ">
+                            <p class="text-center font-bold text-blue-200/50  text-sm  lg:text-2xl">City not found</p>
+                        </div> -->
+
+                        
+                        <div id="notify" class="absolute z-20 mt-3 mx-3 inset-x-0 bg-white/10 backdrop-blur-sm 
+                             border border-white/20 py-3 flex justify-center items-center
+                             translate-x-full  opacity-0 transition-transform duration-500 ease-in-out shadow-[0px_0px_2px_white] fixed top-20 inset-x-0">
+                          <p class="text-center font-bold text-white/80  text-sm lg:text-2xl">
+                            City not found
+                          </p>
+                        </div>
+
+
+                <div class=" grid grid-cols-1 md:grid-cols-2  gap-5 px-4 mt-3 lg:mt-10 ">
+                    <div class="flex flex-col gap-3 lg:pl-20 justify-start">
+                        <h1 class="lg:text-5xl text-3xl font-bold my-6 lg:my-20 text-white/70">Input City Name Here</h1>
+
+                        
+                       
+
+                    <form id="search" class="relative md:w-fit">
+                        <input  type="text" class=" w-full md:w-[20rem] lg:w-[32rem] h-10 lg:h-[3.75rem] pr-20  lg:pr-30 pl-5 py-2 backdrop-blur-md lg:rounded-[10px] rounded-[5px] bg-white/20 outline-none border-none shadow-[0_0_5px_white] max-md:text-sm text-gray-300 placeholder:text-sm lg:placeholder:text-xl" spellcheck="false" name="weather"  placeholder="Search Here for your weather update">
+                        <button type="submit" class=" font-semibold text-sm px-2 lg:font-bold lg:text-xl border-l border-white/20 lg:px-5 py-2 absolute text-blue-200/80 inset-y-0 right-0 hover:text-blue-300 hover:bg-gray-300/50 transition-all duration-300 lg:rounded-[10px]" >SUBMIT</button>
+                    </form>
+                    </div>
+                    
+                    <div class="flex flex-col">
+                    <div class="md:w-[40vw] h-fit flex flex-col justify-center items-center lg:gap-20  lg:pl-20 bg-white/20 backdrop-blur-sm rounded-[15px] md:rounded-[20px]">
+
+                        <i class="fa fa-cloud text-white/50 text-[4rem] md:text-[9rem] lg:text-[15rem] m-auto py-2" id="weather-icons"></i>
+                        <div class="flex justify-center gap-[0.5rem] pb-2 md:pb-10  ">
+                            <div class="flex flex-col justify-center gap-2 lg:gap-5 ">
+                                 <h3 class="lg:text-6xl text-3xl text-blue-200/50 font-extrabold" id="city">ABUJA</h3>
+                                  <p id="country" class="lg:text-2xl text-white/50 font-semibold">NIGERIA</p>
+                            </div>
+                            <div class=" flex flex-row justify-center items-start ">
+                                 <p id="temp" class="lg:text-3xl text-sm text-blue-200/50 font-bold">20°c</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="bg-white/20  backdrop-blur-sm mt-5 lg:mt-10 lg:pt-5 lg:pb-10 px-10 text-white/50 flex flex-col lg:gap-6  lg:text-3xl">
+                        <h1 class=" font-bold">Your Current Location: </h1>
+                        <div class="flex flex-row gap-2  ">
+                            <h3 class="font-bold text-blue-200/50 ">ABUJA</h3>
+                        <i class="fa fa-cloud lg:text-5xl text-blue-200/50  m-auto "></i>
+                            
+                            <p class="text-blue-200/50" >20°c</p>
+                        </div>
+
+                    </div>
+
+
+                    </div>
+
+
+
+                </div>
+           
+                
+            </div>
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
